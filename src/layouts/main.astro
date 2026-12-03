@@ -1,0 +1,72 @@
+---
+import "@/styles/global.css"
+import { buttonVariants } from "@/components/ui/button"
+
+const { title, description, current } = Astro.props as {
+  title: string
+  description: string
+  current: "projects" | "resume"
+}
+// Link previews need absolute URLs, so these are only right once SITE_URL is set (see README)
+const url = new URL(Astro.url.pathname.replace(/^\/index(\.html)?$/, "/"), Astro.site ?? Astro.url)
+const tabs = [
+  { id: "projects", label: "Projects", href: "/" },
+  { id: "resume", label: "Resume", href: "/resume.html" },
+]
+const contact = [
+  { label: "will@thacher.net", href: "mailto:will@thacher.net" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/wst2004" },
+  { label: "GitHub", href: "https://github.com/wthacher27" },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL("/og.png", url)} />
+    <meta property="og:image:alt" content="Will Thacher, full-stack developer and computer science senior" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 print:hidden">
+      <a href="/" class="font-semibold">Will Thacher</a>
+      <nav aria-label="Main" class="flex gap-1">
+        {
+          tabs.map((tab) => (
+            <a
+              href={tab.href}
+              aria-current={tab.id === current ? "page" : undefined}
+              class={buttonVariants({
+                variant: tab.id === current ? "secondary" : "ghost",
+                className: "h-10 px-3 text-base",
+              })}
+            >
+              {tab.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-6 py-8 print:hidden">
+      {
+        contact.map((link) => (
+          <a href={link.href} class="underline decoration-primary underline-offset-4 hover:decoration-2">
+            {link.label}
+          </a>
+        ))
+      }
+    </footer>
+  </body>
+</html>

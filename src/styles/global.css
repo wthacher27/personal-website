@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/fira-sans/400.css";
+@import "@fontsource/fira-sans/600.css";
+@import "@fontsource-variable/fira-code";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Fira Sans", system-ui, sans-serif;
+  --font-heading: "Fira Code Variable", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* shadcn tokens, using the palette from the github.com/wthacher27 profile README */
+:root {
+  color-scheme: dark;
+  --background: #223030;
+  --foreground: #e8d9cd;
+  --card: #2b3b3a;
+  --card-foreground: #e8d9cd;
+  --popover: #2b3b3a;
+  --popover-foreground: #e8d9cd;
+  --primary: #bba58f;
+  --primary-foreground: #3a2620;
+  --secondary: #3b4d4b;
+  --secondary-foreground: #e8d9cd;
+  --muted: #344644;
+  --muted-foreground: #b3bbb0;
+  --accent: #3b4d4b;
+  --accent-foreground: #e8d9cd;
+  --destructive: #e88a78;
+  --border: #435553;
+  --input: #435553;
+  --ring: #bba58f;
+  --radius: 0.5rem;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #000;
+    --muted-foreground: #333;
+    --secondary: #eee;
+    --secondary-foreground: #000;
+    --border: #999;
+    font-size: 11px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
