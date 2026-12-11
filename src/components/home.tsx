@@ -5,6 +5,7 @@ import availability from "@/assets/availability.png"
 import planner from "@/assets/planner.png"
 import workout from "@/assets/workout.png"
 import posts from "@/data/slm-posts.json"
+import { monthYear, type Cert } from "@/lib/credly"
 
 const github = "https://github.com/wthacher27"
 
@@ -64,7 +65,7 @@ function CodeButton({ name, repo }: { name: string; repo: string }) {
   )
 }
 
-export function Home() {
+export function Home({ badges }: { badges: Cert[] }) {
   return (
     <>
       <section className="mx-auto max-w-6xl px-6 pt-8 pb-12 md:pt-12">
@@ -184,6 +185,31 @@ export function Home() {
           <a href={`${github}?tab=repositories`}>See all my repos on GitHub</a>
         </Button>
       </section>
+
+      {badges.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 pb-14">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">Trophy case</h2>
+          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {badges.map((b) => (
+              <li key={b.id}>
+                <a
+                  href={`https://www.credly.com/badges/${b.id}`}
+                  className="flex h-full flex-col items-center gap-3 rounded-xl bg-card p-5 text-center ring-1 ring-foreground/10 hover:ring-primary"
+                >
+                  <img src={b.image} alt="" width="120" height="120" loading="lazy" className="size-30 object-contain" />
+                  <span className="font-semibold">{b.name}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {b.issuer}, {monthYear(b.date)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <Button asChild variant="link" className="mt-2 h-10 px-0 text-base underline">
+            <a href="https://www.credly.com/users/william-thacher">See them on Credly</a>
+          </Button>
+        </section>
+      )}
     </>
   )
 }

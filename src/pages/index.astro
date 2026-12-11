@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { Home } from "@/components/home"
+import { badges } from "@/lib/credly"
 ---
 
 <Layout
@@ -8,5 +9,5 @@ import { Home } from "@/components/home"
   title="Will Thacher"
   description="Projects by Will Thacher, a computer science senior at the University of South Carolina and full-stack developer."
 >
-  <Home />
+  <Home badges={badges} />
 </Layout>

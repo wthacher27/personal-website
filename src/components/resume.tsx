@@ -1,5 +1,7 @@
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { monthYear, type Cert } from "@/lib/credly"
 
 type Entry = { title: string; href?: string; sub: string; points: string[] }
 
@@ -95,7 +97,7 @@ const link = "underline decoration-primary underline-offset-4 hover:decoration-2
 function Section({ name, children }: { name: string; children: React.ReactNode }) {
   return (
     <section>
-      <Separator className="my-8 print:my-3" />
+      <Separator className="my-8 print:my-2" />
       <div className="grid gap-4 md:grid-cols-[1fr_3fr] md:gap-10 print:grid-cols-[1fr_5fr]">
         <h2 className="font-heading text-xl font-semibold print:text-base">{name}</h2>
         <div className="space-y-7 print:space-y-3">{children}</div>
@@ -104,10 +106,15 @@ function Section({ name, children }: { name: string; children: React.ReactNode }
   )
 }
 
-export function Resume() {
+export function Resume({ badges }: { badges: Cert[] }) {
   return (
     <div className="mx-auto max-w-6xl px-6 pt-8 pb-12 leading-relaxed md:pt-12 print:p-0 print:leading-snug">
-      <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-5xl print:text-3xl">William Thacher</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-5xl print:text-3xl">William Thacher</h1>
+        <Button asChild className="h-10 px-4 print:hidden">
+          <a href="/resume.pdf" download="William Thacher Resume.pdf">Download PDF</a>
+        </Button>
+      </div>
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
         <a className={link} href="mailto:will@thacher.net">will@thacher.net</a>
         <a className={link} href="https://linkedin.com/in/wst2004">linkedin.com/in/wst2004</a>
@@ -131,6 +138,19 @@ export function Resume() {
           ))}
         </Section>
       ))}
+
+      {badges.length > 0 && (
+        <Section name="Certifications">
+          <ul className="space-y-1.5 print:space-y-0.5">
+            {badges.map((b) => (
+              <li key={b.id}>
+                <a className={`${link} font-semibold`} href={`https://www.credly.com/badges/${b.id}`}>{b.name}</a>
+                <span className="text-muted-foreground">, {b.issuer}, {monthYear(b.date)}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Section name="Skills">
         {Object.entries(skills).map(([group, items]) => (

@@ -29,6 +29,16 @@ The button goes to https://18-227-14-58.sslip.io/. If the game moves (new server
 | Colors and fonts | `src/styles/global.css` |
 | Header, footer, page metadata | `src/layouts/main.astro` |
 | Link preview image | `public/og.png` (1200 x 630) |
+| Tab icon | `public/favicon.svg` |
+| Certifications | Nothing. They come from your public Credly profile (`src/lib/credly.ts`) |
+| Resume PDF | Nothing. `scripts/resume-pdf.mjs` prints the resume page with Chrome or Edge on every build |
+
+Certifications update by themselves: the workflow rebuilds every day, so a new badge on Credly shows up within a
+day. Badges you haven't accepted or made public, and expired ones, are left out. If Credly is down the build fails
+and the live site keeps its last version.
+
+The build also fails if the resume PDF runs past one page, so it never goes out with a stray second page. If a new
+cert pushes it over, shorten a bullet in `src/components/resume.tsx`.
 
 The screenshots use sample data. Add more shadcn components with `npx shadcn@latest add <name>`.
 

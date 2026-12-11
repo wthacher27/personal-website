@@ -1,8 +1,9 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { Resume } from "@/components/resume"
+import { badges } from "@/lib/credly"
 ---
 
 <Layout current="resume" title="Resume | Will Thacher" description="Will Thacher's resume.">
-  <Resume />
+  <Resume badges={badges} />
 </Layout>
