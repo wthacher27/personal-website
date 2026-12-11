@@ -10,15 +10,13 @@ npm run build     # type-checks, then writes the site to dist/
 
 ## Update the "Try my game" link
 
-The button goes to the Stock Market Guesser repo because the game isn't hosted yet. Once it is:
+The button goes to https://18-227-14-58.sslip.io/. If the game moves (new server IP or a real domain):
 
-1. Get the public URL. If it's self-hosted with Tailscale, `tailscale funnel status` prints it. The steps are in the
-   [game's README](https://github.com/wthacher27/Stock-market-guesser#self-host-on-a-spare-pc-free).
-2. In `src/components/home.tsx`, change `gameUrl` near the top to that URL:
+1. In `src/components/home.tsx`, change `gameUrl` near the top to the new URL:
    ```ts
-   const gameUrl = "https://<machine>.<tailnet>.ts.net"
+   const gameUrl = "https://new-url.example.com/"
    ```
-3. Push to `main`.
+2. Push to `main`.
 
 ## Where things are
 

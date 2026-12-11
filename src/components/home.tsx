@@ -8,8 +8,7 @@ import posts from "@/data/slm-posts.json"
 
 const github = "https://github.com/wthacher27"
 
-// Swap this for the public URL once the game is hosted
-const gameUrl = `${github}/Stock-market-guesser#run-it-locally`
+const gameUrl = "https://18-227-14-58.sslip.io/"
 
 const featured = [
   {
