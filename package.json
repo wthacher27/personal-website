@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/resume-pdf.mjs",
+    "build": "astro check && astro build",
+    "pdf": "astro build && node scripts/resume-pdf.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

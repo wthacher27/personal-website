@@ -3,8 +3,6 @@ frontend:
   phases:
     preBuild:
       commands:
-        # Libraries Chromium needs to print resume.pdf (scripts/resume-pdf.mjs)
-        - dnf install -y -q nss nspr atk at-spi2-atk cups-libs libdrm libxkbcommon libXcomposite libXdamage libXfixes libXrandr mesa-libgbm alsa-lib pango cairo
         - npm ci
     build:
       commands:
