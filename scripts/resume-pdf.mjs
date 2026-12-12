@@ -1,8 +1,16 @@
-// Prints the built resume page to dist/resume.pdf with the Chrome or Edge already on the machine (GitHub runners have Chrome).
+// Prints the built resume page to dist/resume.pdf. Uses Chrome or Edge if the machine has one (GitHub runners have
+// Chrome), otherwise downloads Playwright's Chromium for build hosts that have neither.
+import { execSync } from "node:child_process"
 import { preview } from "astro"
 import { chromium } from "playwright-core"
 
-const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch({ channel: "msedge" }))
+const launch = (channel) => chromium.launch(channel ? { channel } : {})
+const browser = await launch("chrome")
+  .catch(() => launch("msedge"))
+  .catch(() => {
+    execSync("npx playwright-core install chromium-headless-shell", { stdio: "inherit" })
+    return launch()
+  })
 const server = await preview({ server: { port: 4329 }, logLevel: "error" })
 try {
   const page = await browser.newPage()
